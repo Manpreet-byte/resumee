@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder & Analyzer - AI Powered</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="interactive.css">
+    <link rel="stylesheet" href="enhanced-features.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-file-alt"></i>
+                <span>Resume Builder</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active" data-page="home">Home</a>
+                <a href="#builder" class="nav-link" data-page="builder">Create Resume</a>
+                <a href="#dashboard" class="nav-link" data-page="dashboard">My Resumes</a>
+                <a href="#templates" class="nav-link" data-page="templates">Templates</a>
+                <a href="#settings" class="nav-link" data-page="settings">Settings</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="app">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1>Build Your Perfect Resume</h1>
+                        <p class="hero-subtitle">Create professional resumes with AI-powered recommendations</p>
+                        <div class="hero-features">
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Multiple Templates</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>AI Analysis</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>PDF Export</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Auto-Save</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-lg" onclick="navigateTo('builder')">
+                            <i class="fas fa-plus"></i> Create Your Resume
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <section class="features-section">
+                    <h2>Powerful Features</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <h3>Professional Templates</h3>
+                            <p>Choose from 4 beautifully designed templates: Modern, Professional, Creative, and Minimal</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <h3>Smart Analysis</h3>
+                            <p>Get instant feedback and recommendations to improve your resume quality</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Resume Scoring</h3>
+                            <p>Receive a comprehensive score with detailed breakdowns by section</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <h3>Easy Export</h3>
+                            <p>Download your resume as PDF with one click, ready to send</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-save"></i>
+                            </div>
+                            <h3>Auto-Save</h3>
+                            <p>Never lose your work with automatic saving to your browser</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h3>Responsive Design</h3>
+                            <p>Works perfectly on desktop, tablet, and mobile devices</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <!-- Dashboard Page -->
+        <section id="dashboard" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1><i class="fas fa-dashboard"></i> My Resumes</h1>
+                    <button class="btn btn-primary" onclick="navigateTo('builder')">
+                        <i class="fas fa-plus"></i> New Resume
+                    </button>
+                </div>
+                <div id="resumesList" class="resumes-grid">
+                    <!-- Resumes will be loaded here dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Templates Page -->
+        <section id="templates" class="page">
+            <div class="container">
+                <h1><i class="fas fa-palette"></i> Resume Templates</h1>
+                <div class="templates-grid">
+                    <div class="template-card" data-template="modern">
+                        <div class="template-preview">
+                            <div class="template-modern-preview"></div>
+                        </div>
+                        <h3>Modern</h3>
+                        <p>Clean and contemporary design with colorful accents</p>
+                        <button class="btn btn-outline" onclick="selectTemplate('modern')">Use Template</button>
+                    </div>
+                    <div class="template-card" data-template="professional">
+                        <div class="template-preview">
+                            <div class="template-professional-preview"></div>
+                        </div>
+                        <h3>Professional</h3>
+                        <p>Classic business style with serif fonts</p>
+                        <button class="btn btn-outline" onclick="selectTemplate('professional')">Use Template</button>
+                    </div>
+                    <div class="template-card" data-template="creative">
+                        <div class="template-preview">
+                            <div class="template-creative-preview"></div>
+                        </div>
+                        <h3>Creative</h3>
+                        <p>Bold two-column layout with sidebar</p>
+                        <button class="btn btn-outline" onclick="selectTemplate('creative')">Use Template</button>
+                    </div>
+                    <div class="template-card" data-template="minimal">
+                        <div class="template-preview">
+                            <div class="template-minimal-preview"></div>
+                        </div>
+                        <h3>Minimal</h3>
+                        <p>Simple and elegant design</p>
+                        <button class="btn btn-outline" onclick="selectTemplate('minimal')">Use Template</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Page -->
+        <section id="settings" class="page">
+            <div class="container">
+                <h1><i class="fas fa-cog"></i> Settings</h1>
+                
+                <div class="settings-container">
+                    <div class="settings-card">
+                        <h3><i class="fas fa-robot"></i> AI Configuration</h3>
+                        <p class="text-muted">Configure AI-powered resume analysis using OpenAI's GPT model</p>
+                        
+                        <div class="form-group">
+                            <label>OpenAI API Key</label>
+                            <div class="input-group">
+                                <input type="password" id="apiKeyInput" class="form-control" 
+                                       placeholder="sk-...your-api-key..." 
+                                       value="">
+                                <button class="btn btn-primary" onclick="saveApiKey()">
+                                    <i class="fas fa-save"></i> Save
+                                </button>
+                            </div>
+                            <small class="form-text">
+                                Get your API key from <a href="https://platform.openai.com/api-keys" target="_blank">OpenAI Platform</a>
+                            </small>
+                        </div>
+                        
+                        <div class="api-status" id="apiStatus">
+                            <i class="fas fa-circle"></i>
+                            <span id="apiStatusText">No API key configured</span>
+                        </div>
+                        
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <strong>About AI Analysis:</strong>
+                                <ul style="margin-top: 0.5rem; margin-bottom: 0;">
+                                    <li>Basic analysis works without an API key</li>
+                                    <li>AI-powered analysis provides advanced recommendations</li>
+                                    <li>Your API key is stored locally in your browser</li>
+                                    <li>Each analysis costs approximately $0.01-0.02</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="enableAI" onchange="toggleAI()">
+                                Enable AI-Powered Analysis
+                            </label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Analysis Model</label>
+                            <select id="aiModel" class="form-control">
+                                <option value="gpt-3.5-turbo">GPT-3.5 Turbo (Faster, Cheaper)</option>
+                                <option value="gpt-4">GPT-4 (More Accurate, Expensive)</option>
+                                <option value="gpt-4-turbo-preview">GPT-4 Turbo (Best)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-card">
+                        <h3><i class="fas fa-magic"></i> AI Word Suggestions</h3>
+                        <p class="text-muted">Get real-time writing assistance while creating your resume</p>
+                        
+                        <div class="settings-toggle">
+                            <label>
+                                <i class="fas fa-lightbulb"></i>
+                                <span>Enable AI Word Suggestions</span>
+                            </label>
+                            <div class="toggle-switch" id="suggestionsToggle" onclick="toggleAISuggestions()">
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <strong>About AI Suggestions:</strong>
+                                <ul style="margin-top: 0.5rem; margin-bottom: 0;">
+                                    <li>Get real-time writing suggestions as you type</li>
+                                    <li>Improve your resume with power words and metrics</li>
+                                    <li>Works with or without API key (basic mode)</li>
+                                    <li>Advanced suggestions require OpenAI API key</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-card">
+                        <h3><i class="fas fa-database"></i> Data Management</h3>
+                        <p class="text-muted">Manage your stored resumes and settings</p>
+                        
+                        <div class="storage-info">
+                            <div class="storage-item">
+                                <strong>Stored Resumes:</strong>
+                                <span id="resumeCount">0</span>
+                            </div>
+                            <div class="storage-item">
+                                <strong>Storage Used:</strong>
+                                <span id="storageUsed">0 KB</span>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 1.5rem;">
+                            <button class="btn btn-outline" onclick="exportAllData()">
+                                <i class="fas fa-download"></i> Export All Data
+                            </button>
+                            <button class="btn btn-outline" onclick="importData()">
+                                <i class="fas fa-upload"></i> Import Data
+                            </button>
+                            <button class="btn btn-remove" onclick="clearAllData()">
+                                <i class="fas fa-trash"></i> Clear All Data
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-card">
+                        <h3><i class="fas fa-palette"></i> Appearance</h3>
+                        <p class="text-muted">Customize the app appearance</p>
+                        
+                        <div class="form-group">
+                            <label>Theme</label>
+                            <select id="themeSelect" class="form-control" onchange="changeTheme()">
+                                <option value="light">Light</option>
+                                <option value="dark">Dark</option>
+                                <option value="auto">Auto (System)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resume Builder Page -->
+        <section id="builder" class="page">
+            <div class="builder-container">
+                <div class="builder-sidebar">
+                    <div class="builder-header">
+                        <h2><i class="fas fa-edit"></i> Resume Builder</h2>
+                        <div class="builder-actions">
+                            <button class="btn btn-sm btn-success" onclick="saveResume()">
+                                <i class="fas fa-save"></i> Save
+                            </button>
+                            <button class="btn btn-sm btn-info" onclick="analyzeResume()" id="analyzeBtn">
+                                <i class="fas fa-chart-line"></i> Analyze
+                            </button>
+                            <button class="btn btn-sm" style="background: #10b981; color: white;" onclick="analyzeWithAI()" id="aiAnalyzeBtn">
+                                <i class="fas fa-robot"></i> AI Analyze
+                            </button>
+                            <button class="btn btn-sm btn-primary" onclick="exportPDF()">
+                                <i class="fas fa-download"></i> PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="builder-form">
+                        <input type="hidden" id="resumeId" value="">
+
+                        <!-- Template Selection -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-palette"></i> Template</h3>
+                            <select id="templateSelect" class="form-control" onchange="updatePreview()">
+                                <option value="modern">Modern</option>
+                                <option value="professional">Professional</option>
+                                <option value="creative">Creative</option>
+                                <option value="minimal">Minimal</option>
+                            </select>
+                        </div>
+
+                        <!-- Personal Info -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-user"></i> Personal Information</h3>
+                            <div class="form-group">
+                                <label>Full Name *</label>
+                                <input type="text" id="fullName" class="form-control" placeholder="John Doe" oninput="updatePreview()">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Email *</label>
+                                    <input type="email" id="email" class="form-control" placeholder="john@email.com" oninput="updatePreview()">
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone</label>
+                                    <input type="tel" id="phone" class="form-control" placeholder="+1 234 567 8900" oninput="updatePreview()">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Location</label>
+                                <input type="text" id="location" class="form-control" placeholder="City, Country" oninput="updatePreview()">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>LinkedIn</label>
+                                    <input type="url" id="linkedin" class="form-control" placeholder="linkedin.com/in/username" oninput="updatePreview()">
+                                </div>
+                                <div class="form-group">
+                                    <label>Website</label>
+                                    <input type="url" id="website" class="form-control" placeholder="yourwebsite.com" oninput="updatePreview()">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Summary -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-align-left"></i> Professional Summary</h3>
+                            <textarea id="summary" class="form-control" rows="4" placeholder="Write a brief professional summary..." oninput="updatePreview()"></textarea>
+                        </div>
+
+                        <!-- Experience -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-briefcase"></i> Work Experience</h3>
+                            <div id="experienceList"></div>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="addExperience()">
+                                <i class="fas fa-plus"></i> Add Experience
+                            </button>
+                        </div>
+
+                        <!-- Education -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                            <div id="educationList"></div>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="addEducation()">
+                                <i class="fas fa-plus"></i> Add Education
+                            </button>
+                        </div>
+
+                        <!-- Skills -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-lightbulb"></i> Skills</h3>
+                            <div id="skillsList"></div>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="addSkill()">
+                                <i class="fas fa-plus"></i> Add Skill
+                            </button>
+                        </div>
+
+                        <!-- Projects -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-project-diagram"></i> Projects</h3>
+                            <div id="projectsList"></div>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="addProject()">
+                                <i class="fas fa-plus"></i> Add Project
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Preview -->
+                <div class="builder-preview">
+                    <div class="preview-header">
+                        <h3><i class="fas fa-eye"></i> Live Preview</h3>
+                        <div class="zoom-controls">
+                            <button class="btn btn-sm" onclick="zoomOut()"><i class="fas fa-search-minus"></i></button>
+                            <span id="zoomLevel">100%</span>
+                            <button class="btn btn-sm" onclick="zoomIn()"><i class="fas fa-search-plus"></i></button>
+                        </div>
+                    </div>
+                    <div class="preview-container" id="previewContainer">
+                        <div id="resumePreview" class="resume-preview"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Analysis Modal -->
+    <div id="analysisModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-chart-line"></i> Resume Analysis</h2>
+                <button class="modal-close" onclick="closeModal('analysisModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="analysisResults"></div>
+        </div>
+    </div>
+
+    <!-- AI Analysis Modal -->
+    <div id="aiAnalysisModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2><i class="fas fa-robot"></i> AI-Powered Resume Analysis</h2>
+                <button class="modal-close" onclick="closeModal('aiAnalysisModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="aiAnalysisResults">
+                <div class="loading-spinner" id="aiLoadingSpinner">
+                    <i class="fas fa-spinner fa-spin fa-3x"></i>
+                    <p>AI is analyzing your resume...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- File input for import (hidden) -->
+    <input type="file" id="fileImport" accept=".json" style="display: none;" onchange="handleFileImport(event)">
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer"></div>
+
+    <script src="script.js"></script>
+    <script src="ai-analyzer.js"></script>
+    <script src="interactive.js"></script>
+    <script src="template-api.js"></script>
+    <script src="template-preview.js"></script>
+    <script src="ai-suggestions.js"></script>
+</body>
+</html>
